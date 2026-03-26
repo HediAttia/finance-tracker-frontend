@@ -1,0 +1,173 @@
+<div class="categories-page">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+      </div>
+      <span>FinanceTracker</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item" (click)="goTo('/dashboard')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" (click)="goTo('/transactions')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23"></line>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+        <span>Transactions</span>
+      </a>
+      <a class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+          <line x1="7" y1="7" x2="7.01" y2="7"></line>
+        </svg>
+        <span>Catégories</span>
+      </a>
+      <a class="nav-item" (click)="goTo('/savings-goals')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v6l4 2"></path>
+        </svg>
+        <span>Objectifs</span>
+      </a>
+      <a class="nav-item" (click)="goTo('/profile')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar">{{ username.charAt(0).toUpperCase() }}</div>
+      <div class="user-details">
+        <span class="user-name">{{ username }}</span>
+        <span class="user-role">Premium</span>
+      </div>
+      <div class="sidebar-actions">
+        <button class="theme-toggle" (click)="toggleTheme()">
+          @if (isDark) {
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          } @else {
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          }
+        </button>
+        <button class="logout-btn" (click)="logout()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="top-bar">
+      <div>
+        <p class="greeting">Organisation</p>
+        <h1>Catégories</h1>
+      </div>
+      <div class="top-bar-right">
+        <div class="count-info">
+          <span class="count-number">{{ categories.length }}</span>
+          <span class="count-label">catégories</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-form-card">
+      <h3>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Nouvelle catégorie
+      </h3>
+      <form (ngSubmit)="addCategory()">
+        <div class="form-grid">
+          <div class="form-group large">
+            <label>Nom</label>
+            <input type="text" [(ngModel)]="newCategory.name" name="name" placeholder="Ex: Alimentation..." required />
+          </div>
+          <div class="form-group">
+            <label>Couleur</label>
+            <input type="color" [(ngModel)]="newCategory.color" name="color" />
+          </div>
+          <div class="form-group">
+            <label>Icône</label>
+            <input type="text" [(ngModel)]="newCategory.icon" name="icon" placeholder="🍔" />
+          </div>
+          <button type="submit" class="add-btn">
+            Ajouter
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="categories-grid">
+      @if (categories.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+          </div>
+          <p>Aucune catégorie</p>
+          <span>Créez votre première catégorie</span>
+        </div>
+      }
+
+      @for (category of categories; track category.id) {
+        <div class="category-card" [style.border-color]="category.color + '40'">
+          <div class="card-top">
+            <div class="category-icon" [style.background]="category.color + '20'" [style.border-color]="category.color + '50'">
+              <span>{{ category.icon }}</span>
+            </div>
+            <button class="delete-btn" (click)="confirmDelete(category.id)">✕</button>
+          </div>
+          <h3>{{ category.name }}</h3>
+          <div class="color-bar" [style.background]="'linear-gradient(90deg, ' + category.color + ', ' + category.color + '80)'"></div>
+        </div>
+      }
+    </div>
+  </main>
+
+  @if (showModal) {
+    <app-confirm-modal
+      message="Voulez-vous vraiment supprimer cette catégorie ?"
+      (confirmed)="onConfirmed()"
+      (cancelled)="onCancelled()">
+    </app-confirm-modal>
+  }
+</div>

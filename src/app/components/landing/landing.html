@@ -1,0 +1,239 @@
+<div class="landing-page">
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="logo-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+      </div>
+      <span>FinanceTracker</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#stats">Statistiques</a>
+      <a href="#testimonials">Avis</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" (click)="goToLogin()">Se connecter</button>
+      <button class="btn-primary" (click)="goToRegister()">Commencer gratuitement →</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Plateforme de gestion financière #1
+    </div>
+    <h1>
+      Gérez vos finances<br/>
+      <span class="gradient-text">comme un expert</span>
+    </h1>
+    <p>Suivez vos revenus, dépenses et objectifs d'épargne en temps réel. Une interface élégante conçue pour les professionnels exigeants.</p>
+    <div class="hero-actions">
+      <button class="btn-hero-primary" (click)="goToRegister()">
+        Créer un compte gratuit
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+      <button class="btn-hero-outline" (click)="goToLogin()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+        Se connecter
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-number">10K+</span>
+        <span class="stat-label">Utilisateurs actifs</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-number">€50M+</span>
+        <span class="stat-label">Transactions suivies</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-number">99.9%</span>
+        <span class="stat-label">Disponibilité</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-number">4.9★</span>
+        <span class="stat-label">Note moyenne</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <span class="section-badge">Fonctionnalités</span>
+      <h2>Tout ce dont vous avez besoin</h2>
+      <p>Une suite complète d'outils financiers pour prendre les meilleures décisions</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card featured">
+        <div class="feature-icon green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
+          </svg>
+        </div>
+        <h3>Suivi en temps réel</h3>
+        <p>Visualisez vos finances avec des graphiques interactifs et des statistiques détaillées mis à jour instantanément.</p>
+        <div class="feature-tag">Populaire</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <h3>Dashboard intuitif</h3>
+        <p>Une interface moderne et épurée pour gérer toutes vos transactions en un coup d'œil.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3>Sécurité maximale</h3>
+        <p>Vos données sont protégées avec un chiffrement JWT de dernière génération.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon pink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <h3>Objectifs d'épargne</h3>
+        <p>Définissez vos objectifs financiers et suivez votre progression avec des barres de progression animées.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon orange">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+        </div>
+        <h3>Catégories personnalisées</h3>
+        <p>Organisez vos dépenses par catégories avec des couleurs et icônes personnalisées.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <h3>Multi-devises</h3>
+        <p>Gérez vos finances en plusieurs devises avec des taux de change en temps réel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-header">
+      <span class="section-badge">Témoignages</span>
+      <h2>Ce que disent nos utilisateurs</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"FinanceTracker a complètement transformé ma façon de gérer mes finances. L'interface est magnifique et très intuitive."</p>
+        <div class="author">
+          <div class="author-avatar">S</div>
+          <div>
+            <span class="author-name">Sophie Martin</span>
+            <span class="author-role">Consultante financière</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card featured">
+        <div class="stars">★★★★★</div>
+        <p>"Le meilleur outil de gestion financière que j'ai jamais utilisé. Les graphiques sont clairs et les données sont toujours à jour."</p>
+        <div class="author">
+          <div class="author-avatar">A</div>
+          <div>
+            <span class="author-name">Alexandre Dubois</span>
+            <span class="author-role">Entrepreneur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Enfin une application qui comprend les besoins des professionnels. Simple, rapide et sécurisée."</p>
+        <div class="author">
+          <div class="author-avatar">L</div>
+          <div>
+            <span class="author-name">Laura Chen</span>
+            <span class="author-role">Directrice financière</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-card">
+      <div class="cta-orb"></div>
+      <h2>Prêt à transformer vos finances ?</h2>
+      <p>Rejoignez plus de 10 000 utilisateurs qui font confiance à FinanceTracker</p>
+      <div class="cta-actions">
+        <button class="btn-cta-primary" (click)="goToRegister()">
+          Commencer gratuitement
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+        <button class="btn-cta-outline" (click)="goToLogin()">Se connecter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <div class="logo-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+      </div>
+      <span>FinanceTracker</span>
+    </div>
+    <p>© 2026 FinanceTracker. Tous droits réservés.</p>
+  </footer>
+</div>

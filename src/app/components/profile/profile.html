@@ -1,0 +1,301 @@
+<div class="profile-page">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
+          </svg>
+        </div>
+        <span>FinanceTracker</span>
+      </div>
+  
+      <nav class="sidebar-nav">
+        <a class="nav-item" (click)="goTo('/dashboard')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" (click)="goTo('/transactions')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span>Transactions</span>
+        </a>
+        <a class="nav-item" (click)="goTo('/categories')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span>Catégories</span>
+        </a>
+        <a class="nav-item" (click)="goTo('/savings-goals')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+          <span>Objectifs</span>
+        </a>
+        <a class="nav-item active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profil</span>
+        </a>
+      </nav>
+  
+      <div class="sidebar-footer">
+        <div class="user-avatar">{{ username.charAt(0).toUpperCase() }}</div>
+        <div class="user-details">
+          <span class="user-name">{{ username }}</span>
+          <span class="user-role">Premium</span>
+        </div>
+        <div class="sidebar-actions">
+          <button class="theme-toggle" (click)="toggleTheme()">
+            @if (isDark) {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            } @else {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            }
+          </button>
+          <button class="logout-btn" (click)="logout()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <p class="greeting">Mon compte</p>
+          <h1>Profil</h1>
+        </div>
+      </div>
+  
+      <div class="profile-grid">
+        <div class="profile-card">
+          <div class="avatar-section">
+            <div class="avatar-large">{{ username.charAt(0).toUpperCase() }}</div>
+            <div class="avatar-info">
+              <h2>{{ username }}</h2>
+              <p>{{ email }}</p>
+              <span class="premium-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                Premium
+              </span>
+            </div>
+          </div>
+  
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Nom d'utilisateur</span>
+              <span class="info-value">{{ username }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Email</span>
+              <span class="info-value">{{ email }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Plan</span>
+              <span class="info-value accent">Premium</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Statut</span>
+              <span class="info-value green">Actif</span>
+            </div>
+          </div>
+        </div>
+  
+        <div class="stats-card">
+          <h3>Résumé financier</h3>
+          <div class="stats-list">
+            <div class="stat-item">
+              <div class="stat-icon income">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Revenus totaux</span>
+                <span class="stat-value income">+{{ totalIncome | number:'1.2-2' }} €</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon expense">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
+                  <polyline points="16 17 22 17 22 11"></polyline>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Dépenses totales</span>
+                <span class="stat-value expense">-{{ totalExpense | number:'1.2-2' }} €</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon balance">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Balance nette</span>
+                <span class="stat-value" [class.income]="balance >= 0" [class.expense]="balance < 0">
+                  {{ balance | number:'1.2-2' }} €
+                </span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon purple">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Transactions</span>
+                <span class="stat-value">{{ totalTransactions }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="edit-section">
+        <div class="edit-card">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Modifier le profil
+          </h3>
+          <form (ngSubmit)="updateProfile()">
+            <div class="edit-form-grid">
+              <div class="form-group">
+                <label>Nom d'utilisateur</label>
+                <input type="text" [(ngModel)]="editUsername" name="editUsername" required />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" [(ngModel)]="editEmail" name="editEmail" required />
+              </div>
+            </div>
+            <button type="submit" class="save-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Enregistrer
+            </button>
+          </form>
+        </div>
+
+        <div class="edit-card">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Changer le mot de passe
+          </h3>
+          <form (ngSubmit)="updatePassword()">
+            <div class="edit-form-col">
+              <div class="form-group">
+                <label>Mot de passe actuel</label>
+                <input type="password" [(ngModel)]="currentPassword" name="currentPassword" required />
+              </div>
+              <div class="form-group">
+                <label>Nouveau mot de passe</label>
+                <input type="password" [(ngModel)]="newPassword" name="newPassword" required />
+              </div>
+              <div class="form-group">
+                <label>Confirmer le nouveau mot de passe</label>
+                <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required />
+              </div>
+            </div>
+            <button type="submit" class="save-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Changer le mot de passe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="actions-grid">
+        <div class="action-card" (click)="goTo('/transactions')">
+          <div class="action-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3>Transactions</h3>
+          <p>Gérer vos transactions</p>
+        </div>
+        <div class="action-card" (click)="goTo('/categories')">
+          <div class="action-icon purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+          </div>
+          <h3>Catégories</h3>
+          <p>Organiser vos dépenses</p>
+        </div>
+        <div class="action-card" (click)="goTo('/savings-goals')">
+          <div class="action-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+          <h3>Objectifs</h3>
+          <p>Suivre votre épargne</p>
+        </div>
+        <div class="action-card danger" (click)="logout()">
+          <div class="action-icon red">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </div>
+          <h3>Déconnexion</h3>
+          <p>Quitter votre session</p>
+        </div>
+      </div>
+    </main>
+  </div>

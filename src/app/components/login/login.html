@@ -1,0 +1,29 @@
+<div class="login-page">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="login-card">
+    <div class="logo-area">
+      <div class="logo-icon">💎</div>
+      <h1>FinanceTracker</h1>
+      <p>Gérez vos finances intelligemment</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="email" name="email" placeholder="votre@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required />
+      </div>
+      @if (error) {
+        <div class="error-msg">{{ error }}</div>
+      }
+      <button type="submit" class="submit-btn">Se connecter →</button>
+      <p class="register-link">Pas de compte ? <a routerLink="/register">Créer un compte</a></p>
+    </form>
+  </div>
+</div>

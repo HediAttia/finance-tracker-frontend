@@ -1,1 +1,103 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// ===== DARK MODE (défaut) =====
+:root {
+  --bg-primary: #0d0d14;
+  --bg-secondary: #13131f;
+  --bg-card: #1a1a2e;
+  --bg-card-hover: #1f1f35;
+  --border: rgba(124, 58, 237, 0.15);
+  --border-active: rgba(124, 58, 237, 0.5);
+  --text-primary: #f0f0ff;
+  --text-secondary: rgba(200, 200, 255, 0.6);
+  --text-muted: rgba(200, 200, 255, 0.35);
+  --accent: #8b5cf6;
+  --accent-light: #a78bfa;
+  --accent-blue: #3b82f6;
+  --green: #10b981;
+  --green-light: #34d399;
+  --red: #ef4444;
+  --red-light: #f87171;
+  --sidebar-bg: #13131f;
+  --input-bg: #1a1a2e;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --gradient: linear-gradient(135deg, #8b5cf6, #3b82f6);
+}
+
+// ===== LIGHT MODE =====
+[data-theme="light"] {
+  --bg-primary: #fafafa;
+  --bg-secondary: #f4f4f8;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8f5ff;
+  --border: rgba(124, 58, 237, 0.12);
+  --border-active: rgba(124, 58, 237, 0.4);
+  --text-primary: #1a1025;
+  --text-secondary: #6b6880;
+  --text-muted: #9b98b0;
+  --accent: #7c3aed;
+  --accent-light: #6d28d9;
+  --accent-blue: #2563eb;
+  --green: #059669;
+  --green-light: #10b981;
+  --red: #dc2626;
+  --red-light: #ef4444;
+  --sidebar-bg: #ffffff;
+  --input-bg: #f8f5ff;
+  --shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+  --gradient: linear-gradient(135deg, #7c3aed, #2563eb);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input, select {
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
